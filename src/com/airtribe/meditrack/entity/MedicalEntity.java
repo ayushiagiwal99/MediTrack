@@ -10,7 +10,7 @@ public abstract class MedicalEntity implements Cloneable {
     protected final LocalDateTime createdAt;
 
     public MedicalEntity(String idPrefix) {
-        this.id = IdGenerator.nextId(idPrefix);
+        this.id = IdGenerator.getInstance().nextId(idPrefix);
         this.createdAt = LocalDateTime.now();
     }
 

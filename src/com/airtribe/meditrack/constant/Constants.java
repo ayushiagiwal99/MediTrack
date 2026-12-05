@@ -5,4 +5,7 @@ public final class Constants {
     public static final String PATIENT_PREFIX = "PAT";
     public static final String BILL_PREFIX = "BILL";
     public static final String APPOINTMENT_PREFIX = "APT";
+
+    public static final int MIN_AGE = 0;
+    public static final int MAX_AGE = 130;
 }
