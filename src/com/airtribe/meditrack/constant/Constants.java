@@ -1,0 +1,8 @@
+package com.airtribe.meditrack.constant;
+
+public final class Constants {
+    public static final String DOCTOR_PREFIX = "DOC";
+    public static final String PATIENT_PREFIX = "PAT";
+    public static final String BILL_PREFIX = "BILL";
+    public static final String APPOINTMENT_PREFIX = "APT";
+}
