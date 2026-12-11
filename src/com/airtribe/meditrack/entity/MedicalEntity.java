@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 public abstract class MedicalEntity implements Cloneable {
-    protected final String id;
+    protected String id;
     protected final LocalDateTime createdAt;
 
     public MedicalEntity(String idPrefix) {
@@ -16,6 +16,10 @@ public abstract class MedicalEntity implements Cloneable {
 
     public String getId() {
         return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public LocalDateTime getCreatedAt() {

@@ -8,4 +8,8 @@ public final class Constants {
 
     public static final int MIN_AGE = 0;
     public static final int MAX_AGE = 130;
+
+    public static final String DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm";
+
+    public static final double TAX_RATE = 0.18;
 }

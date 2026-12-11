@@ -2,7 +2,6 @@ package com.airtribe.meditrack.entity;
 
 import com.airtribe.meditrack.constant.Constants;
 import com.airtribe.meditrack.exception.InvalidDataException;
-import com.airtribe.meditrack.interfaces.Payable;
 
 import java.util.Objects;
 

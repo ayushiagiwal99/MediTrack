@@ -3,7 +3,7 @@ package com.airtribe.meditrack.service;
 import com.airtribe.meditrack.entity.Doctor;
 import com.airtribe.meditrack.constant.Specialization;
 import com.airtribe.meditrack.exception.InvalidDataException;
-import com.airtribe.meditrack.interfaces.Searchable;
+import com.airtribe.meditrack.entity.Searchable;
 import com.airtribe.meditrack.repository.Repository;
 import com.airtribe.meditrack.validator.Validator;
 
