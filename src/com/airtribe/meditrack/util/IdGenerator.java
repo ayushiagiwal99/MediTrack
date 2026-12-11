@@ -26,7 +26,6 @@ public final class IdGenerator {
         return cleanPrefix + "-" + counter.incrementAndGet();
     }
 
-    // todo
     public void syncCounter(int lastUsedNumber) {
         counter.accumulateAndGet(lastUsedNumber, Math::max);
     }

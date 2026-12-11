@@ -1,6 +1,7 @@
 package com.airtribe.meditrack;
 
 import com.airtribe.meditrack.constant.BillType;
+import com.airtribe.meditrack.constant.Constants;
 import com.airtribe.meditrack.constant.Specialization;
 import com.airtribe.meditrack.entity.*;
 import com.airtribe.meditrack.exception.AppointmentNotFoundException;
@@ -21,10 +22,10 @@ import java.util.Scanner;
 
 public class Main {
 
-    private static final Path DATA_DIR = Path.of("data");
-    private static final Path PATIENTS_CSV = DATA_DIR.resolve("patients.csv");
-    private static final Path DOCTORS_CSV = DATA_DIR.resolve("doctors.csv");
-    private static final Path APPOINTMENTS_CSV = DATA_DIR.resolve("appointments.csv");
+    private static final Path RESOURCES_PATH = Path.of(Constants.RESOURCES_DIR);
+    private static final Path PATIENTS_CSV = Path.of(Constants.PATIENTS_CSV_PATH);
+    private static final Path DOCTORS_CSV = Path.of(Constants.DOCTORS_CSV_PATH);
+    private static final Path APPOINTMENTS_CSV = Path.of(Constants.APPOINTMENTS_CSV_PATH);
 
     private final Repository<Patient> patientRepo = new Repository<>(Patient::getId);
     private final Repository<Doctor> doctorRepo = new Repository<>(Doctor::getId);
@@ -200,7 +201,7 @@ public class Main {
         CSVUtil.savePatients(PATIENTS_CSV, patientService.getAllPatients());
         CSVUtil.saveDoctors(DOCTORS_CSV, doctorService.getAllDoctors());
         CSVUtil.saveAppointments(APPOINTMENTS_CSV, appointmentService.getAllAppointments());
-        System.out.println("Data saved to " + DATA_DIR.toAbsolutePath());
+        System.out.println("Data saved to " + RESOURCES_PATH.toAbsolutePath());
     }
 
     // ---------------- FLOW METHODS ----------------
