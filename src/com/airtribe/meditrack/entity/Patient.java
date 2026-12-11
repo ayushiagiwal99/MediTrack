@@ -9,8 +9,8 @@ public class Patient extends Person {
     private String medicalHistory;
     private List<String> allergies;
 
-    public Patient(String name, String mobileNo, String email, int age, String medicalHistory, List<String> allergies) {
-        super(Constants.PATIENT_PREFIX, name, mobileNo, email, age);
+    public Patient(String name, String mobileNo, String email, int age, String bloodGroup, String medicalHistory, List<String> allergies) {
+        super(Constants.PATIENT_PREFIX, name, mobileNo, email, age, bloodGroup);
         this.medicalHistory = medicalHistory;
         this.allergies = allergies;
     }

@@ -7,13 +7,15 @@ public class Person extends MedicalEntity {
     private String mobileNo;
     private String email;
     private int age;
+    private String bloodGroup;
 
-    public Person(String idPrefix, String name, String mobileNo, String email, int age) {
+    public Person(String idPrefix, String name, String mobileNo, String email, int age, String bloodGroup) {
         super(idPrefix);
         this.name = name;
         this.mobileNo = mobileNo;
         this.email = email;
         this.age = age;
+        this.bloodGroup = bloodGroup;
     }
 
     public String getName() {
@@ -48,9 +50,17 @@ public class Person extends MedicalEntity {
         this.age = age;
     }
 
+    public String getBloodGroup() {
+        return bloodGroup;
+    }
+
+    public void setBloodGroup(String bloodGroup) {
+        this.bloodGroup = bloodGroup;
+    }
+
     @Override
     public String getSummary() {
-        return super.getSummary() + String.format(", Name=%s, Age=%d, Phone=%s, Email=%s", name, age, mobileNo, email);
+        return super.getSummary() + String.format(", Name=%s, Age=%d, Phone=%s, Email=%s, Blood Group=%s", name, age, mobileNo, email, bloodGroup);
     }
 
     @Override

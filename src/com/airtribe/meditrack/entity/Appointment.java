@@ -2,6 +2,7 @@ package com.airtribe.meditrack.entity;
 
 import com.airtribe.meditrack.constant.AppointmentStatus;
 import com.airtribe.meditrack.constant.Constants;
+import com.airtribe.meditrack.exception.InvalidDataException;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
@@ -64,6 +65,20 @@ public class Appointment extends MedicalEntity {
 
     public void setStatus(AppointmentStatus status) {
         this.status = status;
+    }
+
+    public void confirm() {
+        if (this.status == AppointmentStatus.CANCELLED) {
+            throw new InvalidDataException("Cannot confirm a cancelled appointment: " + getId());
+        }
+        this.status = AppointmentStatus.CONFIRMED;
+    }
+
+    public void cancel() {
+        if (this.status == AppointmentStatus.COMPLETED) {
+            throw new InvalidDataException("Cannot cancel a completed appointment: " + getId());
+        }
+        this.status = AppointmentStatus.CANCELLED;
     }
 
     @Override

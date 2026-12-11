@@ -1,10 +1,12 @@
 package com.airtribe.meditrack.entity;
 
 import com.airtribe.meditrack.constant.Constants;
+import com.airtribe.meditrack.exception.InvalidDataException;
+import com.airtribe.meditrack.interfaces.Payable;
 
 import java.util.Objects;
 
-public class Bill extends MedicalEntity {
+public class Bill extends MedicalEntity implements Payable {
     private String appointmentId;
     private double consultationFee;
     private boolean paid;
@@ -34,6 +36,7 @@ public class Bill extends MedicalEntity {
         this.consultationFee = consultationFee;
     }
 
+    @Override
     public boolean isPaid() {
         return paid;
     }
@@ -54,13 +57,22 @@ public class Bill extends MedicalEntity {
         return consultationFee * taxRate;
     }
 
-    public double calculateTotal() {
+    // Overridable hook to demonstrate runtime polymorphism in billing subclasses
+    public double generateBill() {
         return consultationFee + getTaxAmount();
     }
 
-    // Overridable hook to demonstrate runtime polymorphism in billing subclasses
-    public double generateBill() {
-        return calculateTotal();
+    @Override
+    public double calculateTotalAmount() {
+        return generateBill();
+    }
+
+    @Override
+    public void markPaid() {
+        if (this.paid) {
+            throw new InvalidDataException("Bill is already paid: " + getId());
+        }
+        this.paid = true;
     }
 
     @Override
@@ -70,6 +82,7 @@ public class Bill extends MedicalEntity {
                 ", AppointmentId=%s, Subtotal=%.2f, Tax=%.2f, Total=%.2f, Paid=%s",
                 appointmentId,
                 consultationFee,
+                getTaxAmount(),
                 generateBill(),
                 paid
         );
@@ -80,7 +93,10 @@ public class Bill extends MedicalEntity {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         Bill bill = (Bill) o;
-        return Double.compare(consultationFee, bill.consultationFee) == 0 && paid == bill.paid && Double.compare(taxRate, bill.taxRate) == 0 && Objects.equals(appointmentId, bill.appointmentId);
+        return Double.compare(consultationFee, bill.consultationFee) == 0
+                && paid == bill.paid
+                && Double.compare(taxRate, bill.taxRate) == 0
+                && Objects.equals(appointmentId, bill.appointmentId);
     }
 
     @Override

@@ -9,8 +9,8 @@ public class Doctor extends Person {
     private Specialization specialization;
     private long consultationFees;
 
-    public Doctor(String name, String mobileNo, String email, int age, Specialization specialization, long consultationFees) {
-        super(Constants.DOCTOR_PREFIX, name, mobileNo, email, age);
+    public Doctor(String name, String mobileNo, String email, int age, String bloodGroup, Specialization specialization, long consultationFees) {
+        super(Constants.DOCTOR_PREFIX, name, mobileNo, email, age, bloodGroup);
         this.specialization = specialization;
         this.consultationFees = consultationFees;
     }
