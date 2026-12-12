@@ -51,24 +51,62 @@ public class AppointmentService {
             String doctorId,
             LocalDateTime appointmentTime
     ) {
-        String cleanPatientId = Validator.requireNonBlank(patientId, "Patient ID");
-        String cleanDoctorId = Validator.requireNonBlank(doctorId, "Doctor ID");
-        LocalDateTime validTime = Validator.requireFutureOrPresent(appointmentTime, "Appointment time");
+        List<String> errors = new ArrayList<>();
 
-        Patient patient = patientRepository.findById(cleanPatientId)
-                .orElseThrow(() -> new InvalidDataException("No patient found with ID: " + cleanPatientId));
+        String cleanPatientId = null;
+        try {
+            cleanPatientId = Validator.requireNonBlank(patientId, "Patient ID");
+        } catch (InvalidDataException ex) {
+            errors.add(ex.getMessage());
+        }
 
-        Doctor doctor = doctorRepository.findById(cleanDoctorId)
-                .orElseThrow(() -> new InvalidDataException("No doctor found with ID: " + cleanDoctorId));
+        String cleanDoctorId = null;
+        try {
+            cleanDoctorId = Validator.requireNonBlank(doctorId, "Doctor ID");
+        } catch (InvalidDataException ex) {
+            errors.add(ex.getMessage());
+        }
 
-        boolean conflict = !appointmentRepository.filter(a ->
-                a.getDoctor().getId().equals(cleanDoctorId)
-                        && a.getAppointmentTime().equals(validTime)
-                        && a.getStatus() != AppointmentStatus.CANCELLED
-        ).isEmpty();
+        LocalDateTime validTime = null;
+        try {
+            validTime = Validator.requireFutureOrPresent(appointmentTime, "Appointment time");
+        } catch (InvalidDataException ex) {
+            errors.add(ex.getMessage());
+        }
 
-        if (conflict) {
-            throw new InvalidDataException("Doctor is already booked at " + validTime);
+        Patient patient = null;
+        if (cleanPatientId != null) {
+            patient = patientRepository.findById(cleanPatientId).orElse(null);
+            if (patient == null) {
+                errors.add("No patient found with ID: " + cleanPatientId);
+            }
+        }
+
+        Doctor doctor = null;
+        if (cleanDoctorId != null) {
+            doctor = doctorRepository.findById(cleanDoctorId).orElse(null);
+            if (doctor == null) {
+                errors.add("No doctor found with ID: " + cleanDoctorId);
+            }
+        }
+
+        if (cleanDoctorId != null && validTime != null) {
+            final String doctorIdForCheck = cleanDoctorId;
+            final LocalDateTime timeForCheck = validTime;
+
+            boolean conflict = !appointmentRepository.filter(a ->
+                    a.getDoctor().getId().equals(doctorIdForCheck)
+                            && a.getAppointmentTime().equals(timeForCheck)
+                            && a.getStatus() != AppointmentStatus.CANCELLED
+            ).isEmpty();
+
+            if (conflict) {
+                errors.add("Doctor is already booked at " + validTime);
+            }
+        }
+
+        if (!errors.isEmpty()) {
+            throw new InvalidDataException("Validation failed:\n - " + String.join("\n - ", errors));
         }
 
         Appointment appointment = new Appointment(patient, doctor, validTime, AppointmentStatus.CREATED);

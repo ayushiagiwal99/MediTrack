@@ -7,6 +7,7 @@ import com.airtribe.meditrack.entity.Searchable;
 import com.airtribe.meditrack.repository.Repository;
 import com.airtribe.meditrack.validator.Validator;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -27,17 +28,53 @@ public class DoctorService implements Searchable<Doctor> {
             Specialization specialization,
             long consultationFees
     ) {
-        String cleanName = Validator.requireNonBlank(name, "Name");
-        String cleanMobile = Validator.requireValidPhone(mobileNo);
-        String cleanEmail = Validator.requireValidEmail(email);
-        int validAge = Validator.requireValidAge(age);
-        String cleanBloodGroup = Validator.requireValidBloodGroup(bloodGroup);
+        List<String> errors = new ArrayList<>();
+
+        String cleanName = null;
+        try {
+            cleanName = Validator.requireNonBlank(name, "Name");
+        } catch (InvalidDataException ex) {
+            errors.add(ex.getMessage());
+        }
+
+        String cleanMobile = null;
+        try {
+            cleanMobile = Validator.requireValidPhone(mobileNo);
+        } catch (InvalidDataException ex) {
+            errors.add(ex.getMessage());
+        }
+
+        String cleanEmail = null;
+        try {
+            cleanEmail = Validator.requireValidEmail(email);
+        } catch (InvalidDataException ex) {
+            errors.add(ex.getMessage());
+        }
+
+        int validAge = 0;
+        try {
+            validAge = Validator.requireValidAge(age);
+        } catch (InvalidDataException ex) {
+            errors.add(ex.getMessage());
+        }
+
+        String cleanBloodGroup = null;
+        try {
+            cleanBloodGroup = Validator.requireValidBloodGroup(bloodGroup);
+        } catch (InvalidDataException ex) {
+            errors.add(ex.getMessage());
+        }
 
         if (specialization == null) {
-            throw new InvalidDataException("Specialization must not be null");
+            errors.add("Specialization must not be null");
         }
+
         if (consultationFees <= 0) {
-            throw new InvalidDataException("Consultation fees must be greater than zero, got: " + consultationFees);
+            errors.add("Consultation fees must be greater than zero, got: " + consultationFees);
+        }
+
+        if (!errors.isEmpty()) {
+            throw new InvalidDataException("Validation failed:\n - " + String.join("\n - ", errors));
         }
 
         Doctor doctor = new Doctor(
